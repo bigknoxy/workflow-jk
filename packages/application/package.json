@@ -20,8 +20,10 @@
     "@workflow-jk/contracts": "workspace:*",
     "@workflow-jk/domain": "workspace:*",
     "@workflow-jk/adapters": "workspace:*",
+    "@workflow-jk/agents": "workspace:*",
     "@workflow-jk/observability": "workspace:*",
     "@workflow-jk/config": "workspace:*",
+    "@workflow-jk/orchestration": "workspace:*",
     "@temporalio/client": "^1.11.0",
     "pg": "^8.11.0",
     "uuid": "^10.0.0"
