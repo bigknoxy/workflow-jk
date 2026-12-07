@@ -1,5 +1,14 @@
 import { z } from "zod";
 
+// z.coerce.boolean() treats the string "false" as true; parse env-style booleans explicitly.
+const envBoolean = () =>
+  z.preprocess((v) => {
+    if (typeof v === "string") {
+      return !["", "0", "false", "no", "off"].includes(v.trim().toLowerCase());
+    }
+    return v;
+  }, z.boolean());
+
 export const AppConfig = z.object({
   port: z.coerce.number().default(3001),
   host: z.string().default("0.0.0.0"),
@@ -18,11 +27,11 @@ export const AppConfig = z.object({
   llmTimeoutMs: z.coerce.number().default(60000),
   llmInitialDelayMs: z.coerce.number().default(1000),
   otlpEndpoint: z.string().optional(),
-  observabilityEnabled: z.coerce.boolean().default(true),
+  observabilityEnabled: envBoolean().default(true),
   logLevel: z.enum(["debug", "info", "warn", "error"]).default("info"),
   webUrl: z.string().default("http://localhost:3000"),
   apiBaseUrl: z.string().default("http://localhost:3001"),
-  authEnabled: z.coerce.boolean().default(true),
+  authEnabled: envBoolean().default(true),
   sessionSecret: z.string().optional(), // length enforced at runtime when authEnabled=true
   sessionTtlMs: z.coerce.number().default(86400000),
   defaultAdminEmail: z.string().email().default("admin@workflow-jk.local"),

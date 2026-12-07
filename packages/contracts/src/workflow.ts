@@ -12,7 +12,7 @@ export const WorkflowRun = z.object({
   updatedAt: IsoTimestamp,
   completedAt: IsoTimestamp.optional(),
   failureReason: z.string().optional(),
-  metadata: z.record(z.unknown()).optional(),
+  metadata: z.record(z.string(), z.unknown()).optional(),
 });
 export type WorkflowRun = z.infer<typeof WorkflowRun>;
 
@@ -26,7 +26,7 @@ export const ApprovalPayload = z.object({
 export type ApprovalPayload = z.infer<typeof ApprovalPayload>;
 
 export const ApprovalRecord = z.object({
-  id: z.string().uuid(),
+  id: z.guid(),
   workflowRunId: WorkflowRunId,
   organizationId: OrganizationId,
   artifactType: z.string(),
@@ -54,7 +54,7 @@ export const AuditLog = z.object({
   actor: z.string(),
   resourceType: z.string(),
   resourceId: z.string(),
-  details: z.record(z.unknown()).optional(),
+  details: z.record(z.string(), z.unknown()).optional(),
   sessionId: z.string().optional(),
   clientIp: z.string().optional(),
   previousHash: z.string().optional(),

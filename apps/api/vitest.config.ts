@@ -6,6 +6,11 @@ export default defineConfig({
     globals: true,
     environment: "node",
     include: ["src/**/*.test.ts"],
+    env: {
+      AUTH_ENABLED: "false",
+      SESSION_SECRET: "test-session-secret-for-testing-purposes-only-32chars",
+      LLM_PROVIDER: "fake",
+    },
   },
   resolve: {
     alias: {

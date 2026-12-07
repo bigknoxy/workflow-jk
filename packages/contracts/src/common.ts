@@ -1,18 +1,18 @@
 import { z } from "zod";
 
-export const ArtifactId = z.string().uuid().brand("ArtifactId");
+export const ArtifactId = z.guid().brand("ArtifactId");
 export type ArtifactId = z.infer<typeof ArtifactId>;
 
-export const ProjectId = z.string().uuid().brand("ProjectId");
+export const ProjectId = z.guid().brand("ProjectId");
 export type ProjectId = z.infer<typeof ProjectId>;
 
-export const TaskId = z.string().uuid().brand("TaskId");
+export const TaskId = z.guid().brand("TaskId");
 export type TaskId = z.infer<typeof TaskId>;
 
-export const WorkflowRunId = z.string().uuid().brand("WorkflowRunId");
+export const WorkflowRunId = z.guid().brand("WorkflowRunId");
 export type WorkflowRunId = z.infer<typeof WorkflowRunId>;
 
-export const AuditLogId = z.string().uuid().brand("AuditLogId");
+export const AuditLogId = z.guid().brand("AuditLogId");
 export type AuditLogId = z.infer<typeof AuditLogId>;
 
 export const AgentName = z.enum(["IntakeAgent", "RequirementsCriticAgent", "ArchitectAgent", "DevAgent", "QaAgent"]);
@@ -45,5 +45,5 @@ export type SchemaVersion = z.infer<typeof SchemaVersion>;
 export const ApprovalDecision = z.enum(["approved", "rejected", "changes_requested"]);
 export type ApprovalDecision = z.infer<typeof ApprovalDecision>;
 
-export const UserId = z.string().uuid().brand("UserId");
+export const UserId = z.guid().brand("UserId");
 export type UserId = z.infer<typeof UserId>;
