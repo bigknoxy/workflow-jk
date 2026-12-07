@@ -24,6 +24,7 @@
     "@fastify/rate-limit": "^10.3.0",
     "@workflow-jk/adapters": "workspace:*",
     "@workflow-jk/application": "workspace:*",
+    "@workflow-jk/auth": "workspace:*",
     "@workflow-jk/config": "workspace:*",
     "@workflow-jk/contracts": "workspace:*",
     "@workflow-jk/domain": "workspace:*",
