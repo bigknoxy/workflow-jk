@@ -26,10 +26,9 @@
     "@workflow-jk/orchestration": "workspace:*",
     "@temporalio/client": "^1.11.0",
     "pg": "^8.11.0",
-    "uuid": "^10.0.0"
+    "uuid": "^11.1.1"
   },
   "devDependencies": {
-    "vitest": "^3.2.6",
-    "@types/uuid": "^10.0.0"
+    "vitest": "^5.1.2"
   }
 }
