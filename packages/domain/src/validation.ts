@@ -12,7 +12,7 @@ export function validateSchema<T>(schema: ZodSchema<T>, data: unknown): Validati
   }
   return {
     success: false,
-    errors: result.error.errors.map((e) => ({
+    errors: result.error.issues.map((e) => ({
       path: e.path.join("."),
       message: e.message,
     })),
@@ -32,7 +32,7 @@ export class ContractViolationError extends Error {
 export function assertValid<T>(schema: ZodSchema<T>, data: unknown, schemaName: string): T {
   const result = schema.safeParse(data);
   if (!result.success) {
-    throw new ContractViolationError(schemaName, result.error.errors.map((e) => ({
+    throw new ContractViolationError(schemaName, result.error.issues.map((e) => ({
       path: e.path.join("."),
       message: e.message,
     })));

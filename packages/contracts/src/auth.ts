@@ -1,10 +1,10 @@
 import { z } from "zod";
 import { UserId } from "./common";
 
-export const OrganizationId = z.string().uuid().brand("OrganizationId");
+export const OrganizationId = z.guid().brand("OrganizationId");
 export type OrganizationId = z.infer<typeof OrganizationId>;
 
-export const SessionId = z.string().uuid().brand("SessionId");
+export const SessionId = z.guid().brand("SessionId");
 export type SessionId = z.infer<typeof SessionId>;
 
 export const UserRole = z.enum(["org_admin", "reviewer", "operator", "requester", "read_only_auditor"]);

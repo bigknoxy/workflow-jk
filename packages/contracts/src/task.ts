@@ -8,7 +8,7 @@ export const TaskPriority = z.enum(["low", "medium", "high", "critical"]);
 export type TaskPriority = z.infer<typeof TaskPriority>;
 
 export const Task = z.object({
-  id: z.string().uuid().brand("TaskId"),
+  id: z.guid().brand("TaskId"),
   projectId: ProjectId,
   title: z.string().min(1).max(200),
   description: z.string().max(10000).optional(),

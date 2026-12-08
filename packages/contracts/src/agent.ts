@@ -21,7 +21,7 @@ import {
 export const AgentInvocation = z.object({
   agentName: AgentName,
   input: z.unknown(),
-  correlationId: z.string().uuid(),
+  correlationId: z.guid(),
   modelProvider: z.string().optional(),
   modelId: z.string().optional(),
 });
