@@ -32,11 +32,10 @@
     "@workflow-jk/orchestration": "workspace:*",
     "@workflow-jk/testing": "workspace:*",
     "fastify": "^5.12.2",
-    "uuid": "^10.0.0"
+    "uuid": "^11.1.1"
   },
   "devDependencies": {
-    "vitest": "^2.1.0",
-    "@types/uuid": "^10.0.0",
+    "vitest": "^5.1.2",
     "tsx": "^4.19.0",
     "typescript": "^5.7.0"
   }

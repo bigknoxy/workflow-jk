@@ -29,7 +29,7 @@
   },
   "devDependencies": {
     "typescript": "^5.7.2",
-    "vitest": "^3.2.6"
+    "vitest": "^5.1.2"
   },
   "peerDependencies": {
     "@opentelemetry/sdk-node": "^0.54.0"
